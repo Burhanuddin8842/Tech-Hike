@@ -1,3 +1,11 @@
+<?php
+include 'conn.php';
+$select = "SELECT * FROM `products`";
+$result = mysqli_query($conn, $select);
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +17,8 @@
     <link rel="shortcut icon" href="./download.png" type="image/png">
     <style>
     nav {
-        height: 6.5vh;
+        min-height: 6.5vh;
+        height: fit-content;
         position: absolute;
         top: 0;
         left: 0;
@@ -20,7 +29,7 @@
     }
 
     .navdiv {
-        height: 100%;
+        min-height: 100%;
         background-color: rgba(255, 255, 255, 0.26);
         backdrop-filter: blur(10px);
         width: 97%;
@@ -70,14 +79,14 @@
     </style>
 </head>
 
-<body>
+<body style="overflow-x:hidden;">
     <div class="header">
         <nav class="">
-            <div class="navdiv mx-auto rounded-3 d-flex align-items-center justify-content-md-center gap-md-5 justify-content-between">
+            <div class="navdiv mx-auto rounded-3 d-flex align-items-center justify-content-lg-center gap-md-5 justify-content-between">
                 <i class="bi bi-list fs-2 d-md-none d-block text-white"></i>
                 <img src="./logo_long.avif" class="h-75" alt="">
                 <div class="nav-left h-100">
-                    <ul class="list-unstyled h-100 d-md-flex d-none gap-3 align-items-center">
+                    <ul class="list-unstyled h-100 d-md-flex flex-wrap d-none gap-3 align-items-center">
                         <!-- <li class="h-100">
                             <img src="./logo_long.avif" class="h-75" alt="">
                         </li> -->
@@ -138,18 +147,22 @@
     <main>
         <section class="new-arrivals">
             <h2 class="text-3xl font-bold font-serif text-center">NEW <span class="text-[#334E79]" style="color: #334E79;">ARRIVALS</span></h2>
-            <div class="grid grid-cols-3 gap-2">
-                <div class="col-span-1">
-                    <img src="./NewArrivals\gen3blackout_8_11zon.webp" alt="">
+            <div class="row">
+                <div class="col-4">
+                    <img src="./NewArrivals\gen3blackout_8_11zon.webp" width="100%" alt="">
                 </div>
-                <div class="col-span-1">
-                    <img src="./NewArrivals\spectra_1.webp" alt="">
+                <div class="col-4">
+                    <img src="./NewArrivals\spectra_1.webp" alt="" width="100%">
                 </div>
-                <div class="col-span-1">
-                    <img src="./NewArrivals\gen3blackout_8_11zon.webp" alt="">
+                <div class="col-4">
+                    <img src="./NewArrivals\gen3blackout_8_11zon.webp" alt="" width="100%">
                 </div>
             </div>
         </section>
+        <soction class="container best-seller">
+                        <h2 class="text-3xl font-bold font-serif text-center text-uppercase">Best <span class="text-[#334E79] text-uppercase" style="color: #334E79;">Sellers</span></h2>
+
+        </soction>
     </main>
 
 

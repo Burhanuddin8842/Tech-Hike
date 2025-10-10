@@ -159,10 +159,38 @@ $result = mysqli_query($conn, $select);
                 </div>
             </div>
         </section>
-        <soction class="container best-seller">
-                        <h2 class="text-3xl font-bold font-serif text-center text-uppercase">Best <span class="text-[#334E79] text-uppercase" style="color: #334E79;">Sellers</span></h2>
+        <section class="container best-seller">
+            <h2 class="text-3xl font-bold font-serif text-center text-uppercase">Best <span class="text-[#334E79] text-uppercase" style="color: #334E79;">Sellers</span></h2>
+            <div class="container my-4 row">
+            <?php 
+            foreach ($result as $row) {
+            ?>
+                <div class="col-3">
+                    <div class="card border border-dark shadow-lg p-3" style="background-color: #dfdbdbe7;">
 
-        </soction>
+                        <img src="./product_imgs/<?php echo $row['image'] ?>" alt="">
+                        <div class="">
+                            <h3 class="fw-semibold fs-6 m-0">
+                                <?php echo $row['name']; ?>
+                            </h3>
+                            <p class="text-secondary m-0" style="font-size: 0.68rem;">
+                                <?php echo $row['catch_phrase']; ?>
+                            </p>
+                            <p class="text-secondary m-0" style="font-size: 0.68rem;">⭐⭐⭐⭐⭐ 4.8</p>
+                            <div class="d-flex p-3 justify-content-between align-items-center">
+                                <h6 class="fw-bold p-0 m-0" style="font-size: 1rem;">
+                                    <?php echo 'Rs. ' . $row['dprice']; ?>
+                                </h6>
+                                <button class="btn rounded-3 p-1 fw-bold text-white" style="background-color:#14347C; font-size: 0.8rem;">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <?php } ?>
+            </div>
+            
+        </section>
     </main>
 
 

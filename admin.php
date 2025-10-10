@@ -58,6 +58,11 @@
 </textarea>
             </div>
             <div class="mb-4">
+                <label for="product_catch_phrase" class="block font-bold mb-2">Product catch_phrase:</label>
+                        <input type="text" id="product_catch_phrase" name="product_catch_phrase" class="w-full p-2 border border-gray-300 rounded accent-inherit
+" required>
+            </div>
+            <div class="mb-4">
                         <label for="product_color" class="block font-bold mb-2">Product Color:</label>
                         <input type="color" id="product_color" name="product_color" class="w-full h-[30px] p-1 border border-gray-300 rounded accent-inherit
 " required>

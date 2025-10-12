@@ -16,66 +16,70 @@ $result = mysqli_query($conn, $select);
     <title>Tech Hike</title>
     <link rel="shortcut icon" href="./download.png" type="image/png">
     <style>
-    nav {
-        min-height: 6.5vh;
-        height: fit-content;
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 2 !important;
-        top: 8px;
-        /* Higher than .hero */
-    }
+        nav {
+            min-height: 6.5vh;
+            height: fit-content;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2 !important;
+            top: 8px;
+            /* Higher than .hero */
+        }
 
-    .navdiv {
-        min-height: 100%;
-        background-color: rgba(255, 255, 255, 0.26);
-        backdrop-filter: blur(10px);
-        width: 97%;
-    }
+        .navdiv {
+            min-height: 100%;
+            background-color: rgba(255, 255, 255, 0.26);
+            backdrop-filter: blur(10px);
+            width: 97%;
+        }
 
-    .header {
-        position: relative;
-    }
+        .header {
+            position: relative;
+        }
 
-    .hero {
-        position: relative;
-        z-index: 1;
-        /* Lower than nav */
-    }
+        .hero {
+            position: relative;
+            z-index: 1;
+            /* Lower than nav */
+        }
 
-    .navItem a {
-        text-decoration: none;
-    }
+        .navItem a {
+            text-decoration: none;
+        }
 
-    .navItem a:hover {
-        color: white !important;
-        text-decoration: underline !important;
-        text-decoration-thickness: 2px !important;
-        text-underline-offset: 4px;
-    }
-    .sidenav{
-        height: 100vh !important;
-        z-index: 5;
-        /* Add for sliding transition */
-        transition: left 1s;
-        left: -100vw;
-        display: block;
-    }
-    .logo_dark{
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-    /* Center sidenav list items */
-    .sidenav ul {
-        text-align: center;
-    }
-    .bi-plus{
-        transform: rotate(45deg);
-        /* left: 20px; */
-        cursor: pointer;
-    }
+        .navItem a:hover {
+            color: white !important;
+            text-decoration: underline !important;
+            text-decoration-thickness: 2px !important;
+            text-underline-offset: 4px;
+        }
+
+        .sidenav {
+            height: 100vh !important;
+            z-index: 5;
+            /* Add for sliding transition */
+            transition: left 1s;
+            left: -100vw;
+            display: block;
+        }
+
+        .logo_dark {
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        /* Center sidenav list items */
+        .sidenav ul {
+            text-align: center;
+        }
+
+        .bi-plus {
+            transform: rotate(45deg);
+            /* left: 20px; */
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -162,37 +166,39 @@ $result = mysqli_query($conn, $select);
         <section class="container best-seller">
             <h2 class="text-3xl font-bold font-serif text-center text-uppercase">Best <span class="text-[#334E79] text-uppercase" style="color: #334E79;">Sellers</span></h2>
             <div class="container my-4 row">
-            <?php 
-            foreach ($result as $row) {
-            ?>
-                <div class="col-3">
-                    <div class="card border border-dark shadow-lg p-3" style="background-color: #dfdbdbe7;">
+                <?php
+                foreach ($result as $row) {
+                ?>
+                    <div class="col-3">
+                        <div class="card border border-dark shadow-lg p-3" style="background-color: #dfdbdbe7;">
 
-                        <img src="./product_imgs/<?php echo $row['image'] ?>" alt="">
-                        <div class="">
-                            <h3 class="fw-semibold fs-6 m-0">
-                                <?php echo $row['name']; ?>
-                            </h3>
-                            <p class="text-secondary m-0" style="font-size: 0.68rem;">
-                                <?php echo $row['catch_phrase']; ?>
-                            </p>
-                            <p class="text-secondary m-0" style="font-size: 0.68rem;">⭐⭐⭐⭐⭐ 4.8</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <h6 class="fw-bold p-0 m-0" style="font-size: 1rem;">
-                                    <?php echo 'Rs. ' . $row['dprice']; ?>
-                                </h6>
-                                <a href="/prodPG.php">
+                            <img src="./product_imgs/<?php echo $row['image'] ?>" alt="">
+                            <div class="">
+                                <h3 class="fw-semibold fs-6 m-0">
+                                    <?php echo $row['name']; ?>
+                                </h3>
+                                <p class="text-secondary m-0" style="font-size: 0.68rem;">
+                                    <?php echo $row['catch_phrase']; ?>
+                                </p>
+                                <p class="text-secondary m-0" style="font-size: 0.68rem;">⭐⭐⭐⭐⭐ 4.8</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="fw-bold p-0 m-0" style="font-size: 1rem;">
+                                        <?php echo 'Rs. ' . $row['dprice']; ?>
+                                    </h6>
+                                    <a href="/prodPG.php?product=<?php echo urlencode(json_encode($row)); ?>"
+                                        class="btn rounded-3 p-1 fw-bold text-white"
+                                        style="background-color:#14347C; font-size: 0.8rem;">
+                                        Buy Now
+                                    </a>
 
-                                    <button class="btn rounded-3 p-1 fw-bold text-white" style="background-color:#14347C; font-size: 0.8rem;">Buy Now</button>
-                                </a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                
+
                 <?php } ?>
             </div>
-            
+
         </section>
     </main>
 
@@ -208,11 +214,11 @@ $result = mysqli_query($conn, $select);
     <script>
         let sidenav = document.querySelector('.sidenav')
         let sidenav_call = document.querySelector('.bi-list')
-        sidenav_call.addEventListener("click", ()=>{
+        sidenav_call.addEventListener("click", () => {
             sidenav.style.left = "0";
         })
         let sidenav_close = document.querySelector('.bi-plus')
-        sidenav_close.addEventListener("click", ()=>{
+        sidenav_close.addEventListener("click", () => {
             sidenav.style.left = "-100vw";
         })
     </script>

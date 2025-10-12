@@ -7,6 +7,6 @@
     <?php include 'tailwind.php'; ?>
 </head>
 <body>
-    
+    <?php include 'nav.php'; ?>
 </body>
 </html>

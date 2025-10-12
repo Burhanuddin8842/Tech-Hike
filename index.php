@@ -177,11 +177,14 @@ $result = mysqli_query($conn, $select);
                                 <?php echo $row['catch_phrase']; ?>
                             </p>
                             <p class="text-secondary m-0" style="font-size: 0.68rem;">⭐⭐⭐⭐⭐ 4.8</p>
-                            <div class="d-flex p-3 justify-content-between align-items-center">
+                            <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="fw-bold p-0 m-0" style="font-size: 1rem;">
                                     <?php echo 'Rs. ' . $row['dprice']; ?>
                                 </h6>
-                                <button class="btn rounded-3 p-1 fw-bold text-white" style="background-color:#14347C; font-size: 0.8rem;">Buy Now</button>
+                                <a href="/prodPG.php">
+
+                                    <button class="btn rounded-3 p-1 fw-bold text-white" style="background-color:#14347C; font-size: 0.8rem;">Buy Now</button>
+                                </a>
                             </div>
                         </div>
                     </div>
